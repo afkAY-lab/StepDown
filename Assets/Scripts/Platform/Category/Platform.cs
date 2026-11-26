@@ -6,6 +6,7 @@ public class Platform : MonoBehaviour
     // Component
     protected PlayerController player;
     protected PlayerHurt hurt;
+    protected new AudioManager audio;
     protected PlayerHeal heal;
     
     // === Events === //
@@ -17,6 +18,7 @@ public class Platform : MonoBehaviour
             player = other.gameObject.GetComponent<PlayerController>();
             hurt = other.gameObject.GetComponent<PlayerHurt>();
             heal = other.gameObject.GetComponent<PlayerHeal>();
+            audio = GameObject.FindWithTag("AudioManager").GetComponent<AudioManager>();
             
             // Logics
             player.currPlatform = gameObject;
